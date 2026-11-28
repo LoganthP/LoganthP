@@ -147,6 +147,8 @@
   </a>
 </p>
 
+<img src="./assets/gitcity-contribution.svg" alt="GitCity contributions" width="900" />
+
 <picture>
   <source
     media="(prefers-color-scheme: dark)"
