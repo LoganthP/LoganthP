@@ -1,0 +1,44 @@
+name: Update GitCity README SVG
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gitcity-readme
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: LoganthP/gitcity@main
+        with:
+          username: 'LoganthP'
+          layout: 'skyline'
+          theme: 'github-dark'
+          format: 'animated-svg'
+          animation: 'wave'
+          duration: '9'
+          background: 'theme'
+          width: '900'
+          height: '558'
+          show_labels: 'false'
+          show_stats: 'true'
+          show_branding: 'true'
+          github_token: ${{ secrets.GITCITY_TOKEN || github.token }}
+          output_path: 'assets/gitcity-contribution.svg'
+          fallback_output_path: ''
+          skyline_output_path: ''
+      - name: Commit changed SVG
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- assets/gitcity-contribution.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore: refresh GitCity README SVG"
+          git push
