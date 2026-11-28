@@ -147,7 +147,7 @@
   </a>
 </p>
 
-<img src="./assets/gitcity-contribution.svg" alt="GitCity contributions" width="900" />
+<img src="gitcity-skyline-LoganthP-github-dark-animated.svg" alt="GitCity contributions" width="900" />
 
 <picture>
   <source
