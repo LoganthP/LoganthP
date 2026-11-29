@@ -18,26 +18,50 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Render the animated contribution park
-        uses: LoganthP/GitCity@ca164e93ec19cfcbd79bee60542e7fcd9249f74f
+      - name: Check out the GitCity renderer
+        uses: actions/checkout@v4
         with:
-          username: LoganthP
-          layout: skyline
-          theme: github-dark
-          format: animated-svg
-          animation: wave
-          duration: '9'
-          background: theme
-          appearance_bundle: 'true'
-          width: '900'
-          height: '558'
-          show_labels: 'true'
-          show_stats: 'true'
-          show_branding: 'true'
-          github_token: ${{ secrets.GITCITY_TOKEN || github.token }}
-          output_path: assets/gitcity-contribution.svg
-          fallback_output_path: ''
-          skyline_output_path: ''
+          repository: LoganthP/GitCity
+          ref: ca164e93ec19cfcbd79bee60542e7fcd9249f74f
+          path: .gitcity
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '12.23.0'
+
+      - name: Build the GitCity renderer
+        working-directory: .gitcity
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm --filter @gitcity/cli... build
+
+      - name: Render the animated contribution park
+        working-directory: .gitcity
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITCITY_TOKEN || github.token }}
+          GITCITY_WORKSPACE: ${{ github.workspace }}
+          GITCITY_USERNAME: LoganthP
+          GITCITY_LAYOUT: skyline
+          GITCITY_THEME: github-dark
+          GITCITY_FORMAT: animated-svg
+          GITCITY_ANIMATION: wave
+          GITCITY_DURATION: '9'
+          GITCITY_BACKGROUND: theme
+          GITCITY_APPEARANCE_BUNDLE: 'true'
+          GITCITY_WIDTH: '900'
+          GITCITY_HEIGHT: '558'
+          GITCITY_LABELS: 'true'
+          GITCITY_STATS: 'true'
+          GITCITY_BRANDING: 'true'
+          GITCITY_OUTPUT: assets/gitcity-contribution.svg
+          GITCITY_FALLBACK_OUTPUT: ''
+          GITCITY_SKYLINE_OUTPUT: ''
+        run: node scripts/action-generate.mjs
 
       - name: Commit changed SVGs
         run: |
