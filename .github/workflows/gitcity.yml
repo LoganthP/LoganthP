@@ -1,4 +1,5 @@
 name: Update GitCity README SVG
+
 on:
   schedule:
     - cron: '17 */6 * * *'
@@ -9,27 +10,43 @@ permissions:
 
 concurrency:
   group: gitcity-readme
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: HowardZlh/github-action-shares@v1
+      - name: Render the animated contribution park
+        uses: LoganthP/GitCity@ca164e93ec19cfcbd79bee60542e7fcd9249f74f
         with:
-          source: 'user'
-          target: 'LoganthP'
-          label: 'contributions'
-          out-dir: 'assets/gitcity'
-          token: ${{ secrets.GITCITY_TOKEN || github.token }}
-      - name: Prepare README SVG
-        run: cp -- assets/gitcity/skyline-dark.svg assets/gitcity-skyline-LoganthP-github-dark-animated.svg
-      - name: Commit changed SVG
+          username: LoganthP
+          layout: skyline
+          theme: github-dark
+          format: animated-svg
+          animation: wave
+          duration: '9'
+          background: theme
+          appearance_bundle: 'true'
+          width: '900'
+          height: '558'
+          show_labels: 'true'
+          show_stats: 'true'
+          show_branding: 'true'
+          github_token: ${{ secrets.GITCITY_TOKEN || github.token }}
+          output_path: assets/gitcity-contribution.svg
+          fallback_output_path: ''
+          skyline_output_path: ''
+
+      - name: Commit changed SVGs
         run: |
+          git add -- assets/gitcity-contribution{,-light,-dark}.svg
+          if git diff --cached --quiet; then
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- assets/gitcity-skyline-LoganthP-github-dark-animated.svg
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "chore: refresh GitCity README SVG"
-          git push
+          git commit -m "chore: refresh GitCity contribution animation"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
