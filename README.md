@@ -124,6 +124,20 @@
 
 ## 📡 Live Activity
 
+<!-- GITCITY:START -->
+<h3 align="center">🏙️ My GitCity Contribution Park</h3>
+
+<p align="center">
+  <a href="https://gitcity-lmte1anp3-loganthps-projects.vercel.app/city/LoganthP">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/gitcity-contribution-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/gitcity-contribution-light.svg" />
+      <img src="./assets/gitcity-contribution.svg" alt="Explore LoganthP’s animated GitHub contribution park" width="900" />
+    </picture>
+  </a>
+</p>
+<!-- GITCITY:END -->
+
 
 <h3 align="center">🐟 My GitHub Koi</h3>
 
