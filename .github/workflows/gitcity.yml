@@ -2,7 +2,7 @@ name: Update GitCity README SVG
 
 on:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '37 */6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: LoganthP/GitCity
-          ref: ca164e93ec19cfcbd79bee60542e7fcd9249f74f
+          ref: 74a35a6dcfd5f0a2136252385dac2de1ae7b47a9
           path: .gitcity
           persist-credentials: false
 
