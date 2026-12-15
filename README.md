@@ -139,12 +139,13 @@
 <!-- GITCITY:END -->
 
 
+
 <h3 align="center">🐟 My GitHub Koi</h3>
 
 <p align="center">
-  <a href="https://loganthp.github.io/LoganthP/koi/">
+  <a href="https://loganthp.github.io/Koi-Dashboard/">
     <img
-      src="https://raw.githubusercontent.com/LoganthP/LoganthP/main/koi/koi.gif"
+      src="https://raw.githubusercontent.com/LoganthP/Koi-Dashboard/main/koi/koi.gif"
       width="256"
       alt="Loganth's Animated GitHub Koi"
     />
@@ -158,6 +159,10 @@
 <p align="center">
   <a href="https://loganthp.github.io/Koi-Dashboard/">
     🌊 Open Interactive Koi Aquarium
+  </a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/LoganthP/Koi-Dashboard">
+    📘 View Repository
   </a>
 </p>
 
