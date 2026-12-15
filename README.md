@@ -139,17 +139,16 @@
 <!-- GITCITY:END -->
 
 
-
 <h3 align="center">🐟 My GitHub Koi</h3>
 
 <p align="center">
   <a href="https://loganthp.github.io/Koi-Dashboard/">
-  <img
-    src="https://raw.githubusercontent.com/LoganthP/Koi-Dashboard/main/koi/koi.gif"
-    width="320"
-    alt="Loganth's swimming GitHub Koi"
-  />
-</a>
+    <img
+      src="https://raw.githubusercontent.com/LoganthP/Koi-Dashboard/main/koi/koi.gif"
+      width="320"
+      alt="Loganth's swimming GitHub Koi"
+    />
+  </a>
 </p>
 
 <p align="center">
