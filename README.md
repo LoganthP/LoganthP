@@ -111,7 +111,7 @@
   <img src="https://raw.githubusercontent.com/Loganth766/Loganth766/main/assets/tech-logos/n8n.png" width="48" height="48" alt="Workflow Automation" />
 </p>
 
-### 🤖 AI & RAG
+### 🤖 AI/ML
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Loganth766/Loganth766/main/assets/tech-logos/rag.svg" width="48" height="48" alt="RAG" />
