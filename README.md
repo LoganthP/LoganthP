@@ -146,9 +146,9 @@
 <p align="center">
   <a href="https://loganthp.github.io/Koi-Dashboard/">
     <img
-      src="https://raw.githubusercontent.com/LoganthP/Koi-Dashboard/main/koi/koi.gif"
+      src="https://raw.githubusercontent.com/LoganthP/Koi-Dashboard/466463ec143fec095660b56067cb1d0ea363840b/koi/koi.gif"
       width="320"
-      alt="Loganth's Animated GitHub Koi"
+      alt="Loganth’s circling GitHub koi — open the interactive aquarium"
     />
   </a>
 </p>
