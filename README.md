@@ -139,8 +139,6 @@
 <!-- GITCITY:END -->
 
 
-
-
 <h3 align="center">🐟 My GitHub Koi</h3>
 
 <p align="center">
